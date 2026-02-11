@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adopción de Perros</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background:#f4f6f8;
+}
+
+header{
+    background:#2e8b57;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+h2{
+    text-align:center;
+    color:#2e8b57;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    padding:30px;
+    max-width:1200px;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    border-radius:10px;
+    text-align:center;
+    padding:10px;
+    box-shadow:0 4px 8px rgba(0,0,0,0.1);
+}
+
+.card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+button{
+    background:#2e8b57;
+    color:white;
+    border:none;
+    padding:8px 12px;
+    border-radius:5px;
+    cursor:pointer;
+    margin-top:8px;
+}
+
+button:hover{
+    background:#256f46;
+}
+
+/* Modal */
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-content{
+    background:white;
+    padding:20px;
+    width:90%;
+    max-width:500px;
+    border-radius:10px;
+}
+
+.close{
+    float:right;
+    cursor:pointer;
+    font-weight:bold;
+    color:red;
+}
+
+form{
+    max-width:600px;
+    margin:30px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+
+form input, form textarea{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Adopta un Amigo 🐶</h1>
+<p>Perros rescatados buscan una segunda oportunidad</p>
+</header>
+
+<h2>Perros en Adopción</h2>
+
+<div class="grid" id="contenedor"></div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+<div class="modal-content">
+<span class="close" onclick="cerrarModal()">X</span>
+<div id="infoPerro"></div>
+</div>
+</div>
+
+<!-- CUESTIONARIO -->
+<div id="formulario" style="display:none;">
+<h2>Cuestionario de Adopción</h2>
+<form onsubmit="enviarFormulario(event)">
+<input type="text" placeholder="Nombre completo" required>
+<input type="number" placeholder="Edad" required>
+<input type="text" placeholder="Ciudad" required>
+<input type="text" placeholder="¿Tienes otras mascotas?" required>
+<textarea placeholder="¿Por qué quieres adoptar?" required></textarea>
+<button type="submit">Enviar Solicitud</button>
+</form>
+</div>
+
+<script>
+
+const perros = [];
+
+const nombres = [
+"Luna","Max","Rocky","Nala","Thor","Canela","Bruno","Maya","Simba","Coco",
+"Toby","Kira","Zeus","Mila","Rex","Lola","Bobby","Sasha","Lucky","Dana",
+"Firulais","Kiara","Apolo","Bimba","Duke","Olivia","Roco","Bella","Hunter","Nina",
+"Pelusa","Chispa","Copito","Manchitas","Doki","Bambi","Tito","Nube","Pecas","Mini"
+];
+
+nombres.forEach((nombre, i)=>{
+    perros.push({
+        nombre:nombre,
+        edad: (i>=30 ? Math.floor(Math.random()*1)+1 : Math.floor(Math.random()*10)+1),
+        nacimiento:"202" + Math.floor(Math.random()*6) + "-0" + (Math.floor(Math.random()*9)+1) + "-1" + Math.floor(Math.random()*9),
+        motivo: i%3==0 ? "Rescatado por maltrato"
+              : i%3==1 ? "Abandonado en la calle"
+              : "Rescate de camada en malas condiciones",
+        lugar:"Refugio Esperanza - Calle Solidaridad 123"
+    })
+});
+
+const contenedor = document.getElementById("contenedor");
+
+perros.forEach((perro, i)=>{
+    const card = document.createElement("div");
+    card.className="card";
+    card.innerHTML=`
+        <img src="https://placedog.net/400/300?id=${i+1}">
+        <h3>${perro.nombre}</h3>
+        <button onclick="verMas(${i})">Más información</button>
+    `;
+    contenedor.appendChild(card);
+});
+
+function verMas(i){
+    const p = perros[i];
+    document.getElementById("infoPerro").innerHTML=`
+        <h2>${p.nombre}</h2>
+        <p><strong>Edad:</strong> ${p.edad} años</p>
+        <p><strong>Fecha de nacimiento:</strong> ${p.nacimiento}</p>
+        <p><strong>Motivo:</strong> ${p.motivo}</p>
+        <p><strong>Lugar de adopción:</strong> ${p.lugar}</p>
+        <button onclick="adoptar()">Adoptar</button>
+    `;
+    document.getElementById("modal").style.display="flex";
+}
+
+function cerrarModal(){
+    document.getElementById("modal").style.display="none";
+}
+
+function adoptar(){
+    cerrarModal();
+    document.getElementById("formulario").style.display="block";
+    window.scrollTo({top:document.body.scrollHeight, behavior:'smooth'});
+}
+
+function enviarFormulario(e){
+    e.preventDefault();
+    alert("Solicitud enviada correctamente. Nos pondremos en contacto contigo si eres apto para la adopción.");
+}
+
+</script>
+
+</body>
+</html>
